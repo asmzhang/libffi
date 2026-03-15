@@ -44,3 +44,4 @@ __pycache__
 .docker_home
 emsdk
 test-results
+**/build

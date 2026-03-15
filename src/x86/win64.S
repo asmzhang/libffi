@@ -5,6 +5,12 @@
 #include <ffi_cfi.h>
 #include "asmnames.h"
 
+/* Windows doesn't need FFI_HIDDEN */
+#ifdef X86_WIN64
+#undef FFI_HIDDEN
+#define FFI_HIDDEN
+#endif
+
 #if defined(HAVE_AS_CFI_PSEUDO_OP)
         .cfi_sections   .debug_frame
 #endif
@@ -43,7 +49,9 @@
 
 	.align	8
 	.globl	C(ffi_call_win64)
+#ifndef X86_WIN64
 	FFI_HIDDEN(C(ffi_call_win64))
+#endif
 
 	SEH(.seh_proc ffi_call_win64)
 C(ffi_call_win64):
@@ -172,7 +180,9 @@ E(0b, FFI_TYPE_SMALL_STRUCT_4B)
 
 	.align	8
 	.globl	C(ffi_go_closure_win64)
+#ifndef X86_WIN64
 	FFI_HIDDEN(C(ffi_go_closure_win64))
+#endif
 
 	SEH(.seh_proc ffi_go_closure_win64)
 C(ffi_go_closure_win64):
@@ -193,7 +203,9 @@ C(ffi_go_closure_win64):
 
 	.align	8
 	.globl	C(ffi_closure_win64)
+#ifndef X86_WIN64
 	FFI_HIDDEN(C(ffi_closure_win64))
+#endif
 
 	SEH(.seh_proc ffi_closure_win64)
 C(ffi_closure_win64):
@@ -237,7 +249,9 @@ C(ffi_closure_win64):
 #if defined(FFI_EXEC_STATIC_TRAMP)
 	.align	8
 	.globl	C(ffi_closure_win64_alt)
+#ifndef X86_WIN64
 	FFI_HIDDEN(C(ffi_closure_win64_alt))
+#endif
 
 	SEH(.seh_proc ffi_closure_win64_alt)
 C(ffi_closure_win64_alt):
